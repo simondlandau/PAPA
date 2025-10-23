@@ -2,10 +2,10 @@
  
 // error_reporting(E_ERROR | E_PARSE);
 
-$servername = "fdb25.runhosting.com";
-$username = "3187459_suite";
-$password = "s3nd@Freehosting";
-$dbname = "3187459_suite";
+$servername = "";
+$username = "";
+$password = "";
+$dbname = "";
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname, 3306);
