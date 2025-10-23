@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Triber</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+		
+		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+		<link rel="stylesheet" href="css/style.css">
+		<style>
+		#navlist li {
+    display: inline-block;
+    list-style-type: none;
+    padding-right: 50px;
+}
+	</style>
+  </head>
+  <body>
+	     <form action='weekserver.php' method='post'>
+ <a class="modal-title" id="viewModalLabel">Change Week, (Currently: <?php echo $week;?>)
+<select name="Weekno" id="Weekno" required>
+  <option value="">Select...</option>
+  <option value="1">Good</option>
+  <option value="2">Driveable</option>
+  <option value="3">Attention Required</option>
+</select>
+
+                <input id='submit' name='update' type='submit' value='Update' class='btn-primary'>
+
+          </form>
+	
+		<section class="ftco-section">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12 text-center">
+						<h2 class="heading-section mb-2 pb-md-2">Triber Checklist</h2>
+					</div>
+				</div>
+				<div class="row justify-content-center">
+					<div class="col-md-12">
+						<div class="wrap w-100">
+							<div class="heading-title mb-4 text-center">
+								<h3>Select appropriate option</h3>
+							</div>
+							<ul id = "navlist" class="ks-cboxtags p-0 m-0">
+						    <li>
+						    	<input type="checkbox" id="checkboxOne" value="Order one">
+						    	<label for="checkboxOne">Suspension</label>
+						    </li>
+						    <li>
+						    	<input type="checkbox" id="checkboxTwo" value="Order Two">
+						    	<label for="checkboxTwo">T</label>
+						    </li>
+						    <li>
+						    	<input type="checkbox" id="checkboxThree" value="Order Two">
+						    	<label for="checkboxThree">Tr</label>
+						    </li>
+						  </ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

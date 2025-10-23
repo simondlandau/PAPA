@@ -1,0 +1,208 @@
+<?php
+session_start();
+ 
+// Check if the user is logged in, if not then redirect him to login page
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+    header("location: login.php");
+    exit;
+}
+?>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stepwork Security</title>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!-- References: https://github.com/fancyapps/fancyBox -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+    <style type="text/css">
+    .gallery
+    {
+        display: inline-block;
+        margin-top: 20px;
+    }
+    .close-icon{
+    border-radius: 50%;
+        position: absolute;
+        right: 5px;
+        top: -10px;
+        padding: 5px 8px;
+    }
+        .form-image-upload{
+            background: #e8e8e8 none repeat scroll 0 0;
+            padding: 15px;
+        }
+.line {
+  background-color: #038BFC;
+  border: 2px 0 green;
+  color: darkblue;
+  padding: 25px 40px;
+  text-align: center;
+  text-decoration: bold;
+  text-shadow:2px 2px 0 black;
+  display: inline-block;
+  margin: 8px 4px;
+  cursor: pointer;
+  border-radius: 1px;
+}
+
+.button {
+  background-color: #038BFC;
+  border: none;
+  color: darkblue;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+.button:hover {
+  background-color: #f1f1f1;
+}
+.buttonhome {
+  background-color: #026E83;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+.buttonhome:hover {
+  background-color: cyan;
+  color: #026E83;
+}
+
+.buttoncase {
+  background-color: red;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+.buttoncase:hover {
+  background-color: #FACBCE;
+  color: red;
+}
+
+.buttonhc{
+  background-color: orange;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+.buttonhc:hover{
+  background-color: #FAC57C;
+  color: #E87F01;
+}
+
+.buttonmeal {
+  background-color: lightgreen;
+  border: none;
+  color: black;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+
+.buttonmeal:hover {
+  background-color: #BBD570;
+} 
+
+.buttondepart {
+  background-color: olive;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+
+.buttondepart:hover {
+  background-color: lightgreen;
+  color: darkgreen;;
+} 
+.buttonout {
+  background-color: #19889C;
+  border: none;
+  color: yellow;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+
+.buttonout:hover {
+  background-color: #BFF2FC;
+} 
+    </style>
+</head>
+<body>
+
+<div class="ex2"><img src="http://bkings-sc.000webhostapp.com/headder.png" style="width:100%;"><br/>
+
+<div style='text-align: center; background: cyan;  
+        padding: 10px; font-size: 16px; color: red'> 
+<div class="w3-panel w3-pale-green w3-bottombar w3-border-green w3-border w3-text-blue" style="text-shadow:1px 1px 0 #444">
+  <p>Stepwork Security</p></div>
+    <div class="page-header">
+        <h1>Hi, <b><?php echo htmlspecialchars($_SESSION["username"]); ?></b>. Welcome to Step Work Management.</h1>
+    </div>
+    <p>
+        <a href="reset-password.php" class="btn btn-warning">Reset Your Password</a>
+        <a href="logout.php" class="btn btn-danger">Sign Out of Your Account</a>
+    </p>
+<a class="buttonhome" href="http://192.168.0.133/Stepwork/dd-mysqli.php" target="_self">Open Stepwork</a>
+
+</body>
+
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $(".fancybox").fancybox({
+            openEffect: "none",
+            closeEffect: "none"
+        });
+    });
+</script>
+</html>

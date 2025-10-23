@@ -1,0 +1,402 @@
+
+@import "http://fonts.googleapis.com/css?family=Raleway";
+body{
+font-family:'Raleway',sans-serif
+}
+img#logo{
+margin-left:90px
+}
+div#first{
+width:350px;
+height:auto;
+margin:50px auto 0;
+padding:50px;
+background-color:#EEE;
+color:#333;
+border:2px solid #C2D6FF;
+border-radius:40px 0 40px 0
+}
+label{
+font-size:15px;
+font-weight:700
+}
+input#cfname{
+background-image:url(../images/cont.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid blue;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:250px;
+height:25px;
+font-size:12px;
+color: blue;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#clname{
+background-image:url(../images/cont.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid blue;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:250px;
+height:25px;
+font-size:12px;
+color: blue;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#desc{
+background-image:url(../images/description.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid green;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: green;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#previous{
+background-image:url(../images/previous.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid green;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: green;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#curmeds{
+background-image:url(../images/curmed.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid green;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: green;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#medaidno{
+background-image:url(../images/medicalaid.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid green;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: green;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#pdate{
+background-image:url(../images/calendar.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid green;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: green;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#apaid{
+background-image:url(../images/Accs.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid green;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: green;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#gender{
+background-image:url(../images/gender.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid green;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:250px;
+height:25px;
+font-size:12px;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#dob{
+background-image:url(../images/calendar.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid blue;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:250px;
+height:25px;
+font-size:12px;
+color: blue;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#idno{
+background-image:url(../images/pport1.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid blue;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:250px;
+height:25px;
+font-size:12px;
+color: blue;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#callname{
+background-image:url(../images/contact.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid coral;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: coral;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#contact{
+background-image:url(../images/phone.png);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid coral;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: coral;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#sname{
+background-image:url(../images/sponsor.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid coral;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: coral;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#relation{
+background-image:url(../images/cu1.jpg);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid coral;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: coral;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#email{
+background-image:url(../images/email.png);
+background-repeat:no-repeat;
+background-position:6px;
+border:1px solid coral;
+margin-top:10px;
+margin-bottom:10px;
+padding-left:35px;
+width:300px;
+height:25px;
+font-size:12px;
+color: coral;
+box-shadow:0 0 10px;
+-webkit-box-shadow:0 0 10px;
+/* For I.E */
+-moz-box-shadow:0 0 10px;
+/* For Mozilla Web Browser */
+border-radius:5px;
+-webkit-border-radius:5px;
+/* For I.E */
+-moz-border-radius:5px
+/* For Mozilla Web Browser */
+}
+input#submit {
+background-color:#cc7a66;
+border-radius:5px;
+border:none;
+padding:10px 25px;
+color:#FFF;
+text-shadow:1px 1px 1px #949494;
+margin-left:120px
+}
+input#submit:hover{
+background-color:#FF9980
+}
+

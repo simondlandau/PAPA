@@ -1,0 +1,53 @@
+.table-header-rotated {
+  border-collapse: collapse;
+}
+.csstransforms .table-header-rotated td {
+  width: 30px;
+}
+.no-csstransforms .table-header-rotated th {
+  padding: 1px 1px;
+}
+.table-header-rotated td {
+  text-align: left;
+  padding: 1px 5px;
+  border: 1px solid #ccc;
+}
+.csstransforms .table-header-rotated th.norotate {
+  height: 120px;
+  white-space: nowrap;
+  width: 95px;
+}
+.csstransforms .table-header-rotated th.norotatertime {
+  height: 120px;
+  white-space: nowrap;
+  width: 50px;
+}
+.csstransforms .table-header-rotated th.norotatereason {
+  text-align: left;
+  height: 120px;
+  white-space: nowrap;
+  width: 400px;
+}
+.csstransforms .table-header-rotated th.rotate {
+  height: 120px;
+  white-space: nowrap;
+}
+.csstransforms .table-header-rotated th.norotate > div {
+  width: 75px;
+}
+.csstransforms .table-header-rotated th.rotate > div {
+  transform: translate(10px, 51px) rotate(270deg);
+  width: 30px;
+}
+.csstransforms .table-header-rotated th.norotate > div > span {
+  border-bottom: 1px solid #ccc;
+  padding: 1px 1px;
+}
+.csstransforms .table-header-rotated th.rotate > div > span {
+  border-bottom: 0px solid #ccc;
+  padding: 0px 8px;
+}
+.table-header-rotated th.row-header {
+  padding: 0 10px;
+  border-bottom: 1px solid #ccc;
+}

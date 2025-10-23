@@ -1,0 +1,2 @@
+<img src="_sfpg_data/php_page_header.png" name="Jahara_Logo" align="bottom" width="250" height="80" border="0"/>
+<img src="/Jahara/Images/Banner.jpg" style="width:100%;">

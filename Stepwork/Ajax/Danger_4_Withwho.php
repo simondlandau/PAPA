@@ -1,0 +1,25 @@
+<?php 
+	session_start();
+$Danger_4_Withwho = $_GET['content'];
+$resid = $_SESSION['ressess'];
+  try {
+    $conn = new PDO("mysql:host=192.168.0.27;dbname=papa", "demo", "demo");
+
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+//    echo 'Connected to the database.<br> resid ' . $resid;
+
+   $sql = "UPDATE `Sixty_Stories` SET `Danger_4_Withwho` = '$Danger_4_Withwho' where `Res_ID` = $resid;";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute();
+  //   echo $stmt->rowCount() . " records UPDATED successfully";
+
+    }
+    // $conn = null;
+
+  
+  catch(PDOException $err) {
+    echo "ERROR: Unable to connect: " . $err->getMessage();
+  }
+
+?>
+

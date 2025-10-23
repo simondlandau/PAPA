@@ -1,0 +1,145 @@
+body, html {
+  height: 100%;
+  color: <?php echo $bgtext ?>;
+  
+ /*     padding: 5px; */
+}
+  
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.bg-img {
+  /* The image used */
+  background-image: url("<?php echo "uploads/" . $image ?>");
+  /*background-image: url("uploads/night.jpg");*/
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  /* Control the height of the image */
+  min-height: 640px;
+
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+
+/* Add styles to the form container */
+.container {
+  position: absolute;
+  right: 0;
+  margin: 20px;
+  max-width: 300px;
+  padding: 16px;
+  background-color: grey;
+}
+
+.input-group
+  #EDesc {
+    background-color:transparent;
+    color:<?php echo $bgtext ?>;
+    border: red;
+    outline:1;
+    height:20px;
+    transition:height 1s;
+    -webkit-transition:height 1s;
+}
+#EDesc:focus {
+    height:75px;
+    font-size:12px;
+}
+
+/* START OLD  Full-width input fields 
+  input[type=text], input[type=password] {
+  width: 75%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  background: #f1f1f1;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+/* END OLD  Full-width input fields */
+
+/* Set a style for the submit button */
+.buttonstep {
+  background-color: lightblue;
+  border: none;
+  color: grey;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+
+.buttonstep:hover {
+  background-color: blue;
+ color: white;
+}
+
+.btn {
+  background-color: grey;
+  border: none;
+  color: blue;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+
+.btn:hover {
+  background-color: cyan;
+ color: grey;
+}
+.delbtn {
+  background-color: orange;
+  border: none;
+  color: white;
+  padding: 1px 2px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+
+.delbtn:hover {
+  background-color: red;
+ color: grey;
+}
+.editbtn {
+  background-color: lightgreen;
+  border: none;
+  color: grey;
+  padding: 1px 2px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+
+.editbtn:hover {
+  background-color: green;
+ color: white;
+}
+

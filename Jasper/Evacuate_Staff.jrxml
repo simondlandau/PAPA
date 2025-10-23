@@ -1,0 +1,1244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.16.0-48579d909b7943b64690c65c71e07e0b80981928  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Evacuation_Staff" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="800" leftMargin="21" rightMargin="21" topMargin="20" bottomMargin="20" uuid="a2d073b8-d706-4949-a24d-49607b6a70c0">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Jahara_JDBC_IP"/>
+	<property name="ireport.jasperserver.url" value="http://192.168.0.27:8080/jasperserver/"/>
+	<property name="ireport.jasperserver.user" value="root"/>
+	<property name="ireport.jasperserver.report.resource" value="/Evacuation_Register_Staff_files/main_jrxml"/>
+	<property name="ireport.jasperserver.reportUnit" value="/Registers/Evacuate_Staff"/>
+	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue()%2==0)]]></conditionExpression>
+			<style backcolor="#DEEDFC"/>
+		</conditionalStyle>
+	</style>
+	<style name="Table 1_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue()%2==0)]]></conditionExpression>
+			<style backcolor="#95C7FC"/>
+		</conditionalStyle>
+	</style>
+	<subDataset name="Other" uuid="8048ac37-8acc-4327-97fa-b51233566321">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Jahara_JDBC_IP"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	CONCAT(@curRow:=@curRow + 1,
+							' ',
+							`a`.`CFName`,
+							' ',
+							`a`.`CLName`) AS `FName`,
+	`a`.`Contact` as `Contact`,
+    `a`.`Status`,
+	(select
+		`Status_Loc`
+	from
+		`Status_Loc`
+	where
+		`a`.`Status_Loc` = `Status_Loc`.`ID`) AS `Location`
+from
+	`Jahara`.`Councillors` as `a`
+            JOIN
+    (SELECT @curRow:=0) r
+WHERE
+	(isnull(`a`.`L_Date`)
+    AND
+    not isnull(`a`.`Status`))
+    AND
+    (`a`.`Status` = 99)
+order by `a`.`CFName`, `a`.`CLName`;]]>
+		</queryString>
+		<field name="FName" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="FName"/>
+			<property name="com.jaspersoft.studio.field.label" value="FName"/>
+		</field>
+		<field name="Contact" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.label" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Status" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Status"/>
+			<property name="com.jaspersoft.studio.field.label" value="Status"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Location" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Location"/>
+			<property name="com.jaspersoft.studio.field.label" value="Location"/>
+		</field>
+	</subDataset>
+	<subDataset name="Therapeutic" uuid="fa5e1d32-8f5b-4009-a03b-0ea4f47169d5">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Jahara_JDBC_IP"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	CONCAT(@curRow:=@curRow + 1,
+							' ',
+							`a`.`CFName`,
+							' ',
+							`a`.`CLName`) AS `FName`,
+	`a`.`Contact` as `Contact`,
+    `a`.`Status`,
+	(select
+		`Status_Loc`
+	from
+		`Status_Loc`
+	where
+		`a`.`Status_Loc` = `Status_Loc`.`ID`) AS `Location`
+from
+	`Jahara`.`Councillors` as `a`
+            JOIN
+    (SELECT @curRow:=0) r
+WHERE
+	(isnull(`a`.`L_Date`)
+    AND
+    not isnull(`a`.`Status`)
+    AND
+    `a`.`ID` <> 96)
+    AND
+    (`a`.`Status` = 9 OR `a`.`Status` = 10)
+order by `a`.`CFName`, `a`.`CLName`;]]>
+		</queryString>
+		<field name="FName" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="FName"/>
+			<property name="com.jaspersoft.studio.field.label" value="FName"/>
+		</field>
+		<field name="Contact" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.label" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Status" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Status"/>
+			<property name="com.jaspersoft.studio.field.label" value="Status"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Location" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Location"/>
+			<property name="com.jaspersoft.studio.field.label" value="Location"/>
+		</field>
+	</subDataset>
+	<subDataset name="Administration" uuid="9f0f9ccf-2dbd-4f65-af68-f342038ecaa9">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Jahara_JDBC_IP"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	CONCAT(@curRow:=@curRow + 1,
+							' ',
+							`a`.`CFName`,
+							' ',
+							`a`.`CLName`) AS `FName`,
+	`a`.`Contact` as `Contact`,
+    `a`.`Status`,
+	(select
+		`Status_Loc`
+	from
+		`Status_Loc`
+	where
+		`a`.`Status_Loc` = `Status_Loc`.`ID`) AS `Location`
+from
+	`Jahara`.`Councillors` as `a`
+            JOIN
+    (SELECT @curRow:=0) r
+WHERE
+	(isnull(`a`.`L_Date`)
+    AND
+    not isnull(`a`.`Status`))
+    AND
+    (`a`.`Status` = 11)
+order by `a`.`CFName`, `a`.`CLName`;]]>
+		</queryString>
+		<field name="FName" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="FName"/>
+			<property name="com.jaspersoft.studio.field.label" value="FName"/>
+		</field>
+		<field name="Contact" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.label" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Status" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Status"/>
+			<property name="com.jaspersoft.studio.field.label" value="Status"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Location" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Location"/>
+			<property name="com.jaspersoft.studio.field.label" value="Location"/>
+		</field>
+	</subDataset>
+	<subDataset name="Catering" uuid="5cb85b74-6fad-44ae-9d8b-a7edb208d9ad">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Jahara_JDBC_IP"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	CONCAT(@curRow:=@curRow + 1,
+							' ',
+							`a`.`CFName`,
+							' ',
+							`a`.`CLName`) AS `FName`,
+	`a`.`Contact` as `Contact`,
+    `a`.`Status`,
+	(select
+		`Status_Loc`
+	from
+		`Status_Loc`
+	where
+		`a`.`Status_Loc` = `Status_Loc`.`ID`) AS `Location`
+from
+	`Jahara`.`Councillors` as `a`
+            JOIN
+    (SELECT @curRow:=0) r
+WHERE
+	(isnull(`a`.`L_Date`)
+    AND
+    not isnull(`a`.`Status`))
+    AND
+    (`a`.`Status` = 7)
+order by `a`.`CFName`, `a`.`CLName`;]]>
+		</queryString>
+		<field name="FName" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="FName"/>
+			<property name="com.jaspersoft.studio.field.label" value="FName"/>
+		</field>
+		<field name="Contact" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.label" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Status" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Status"/>
+			<property name="com.jaspersoft.studio.field.label" value="Status"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Location" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Location"/>
+			<property name="com.jaspersoft.studio.field.label" value="Location"/>
+		</field>
+	</subDataset>
+	<subDataset name="Workshop" uuid="99f76a4d-9c98-4b6c-9893-8136d3bd7062">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Jahara_JDBC_IP"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	CONCAT(@curRow:=@curRow + 1,
+							' ',
+							`a`.`CFName`,
+							' ',
+							`a`.`CLName`) AS `FName`,
+	`a`.`Contact` as `Contact`,
+    `a`.`Status`,
+	(select
+		`Status_Loc`
+	from
+		`Status_Loc`
+	where
+		`a`.`Status_Loc` = `Status_Loc`.`ID`) AS `Location`
+from
+	`Jahara`.`Councillors` as `a`
+            JOIN
+    (SELECT @curRow:=0) r
+WHERE
+	(isnull(`a`.`L_Date`)
+    AND
+    not isnull(`a`.`Status`))
+    AND
+    (`a`.`Status` = 8)
+order by `a`.`CFName`, `a`.`CLName`;]]>
+		</queryString>
+		<field name="FName" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="FName"/>
+			<property name="com.jaspersoft.studio.field.label" value="FName"/>
+		</field>
+		<field name="Contact" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.label" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Status" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Status"/>
+			<property name="com.jaspersoft.studio.field.label" value="Status"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Location" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Location"/>
+			<property name="com.jaspersoft.studio.field.label" value="Location"/>
+		</field>
+	</subDataset>
+	<subDataset name="Medical" uuid="8e8fa19b-ec2c-4877-80f1-9f1599e07b4d">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Jahara_JDBC_IP"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	CONCAT(@curRow:=@curRow + 1,
+							' ',
+							`a`.`CFName`,
+							' ',
+							`a`.`CLName`) AS `FName`,
+	`a`.`Contact` as `Contact`,
+    `a`.`Status`,
+	(select
+		`Status_Loc`
+	from
+		`Status_Loc`
+	where
+		`a`.`Status_Loc` = `Status_Loc`.`ID`) AS `Location`
+from
+	`Jahara`.`Councillors` as `a`
+            JOIN
+    (SELECT @curRow:=0) r
+WHERE
+	(isnull(`a`.`L_Date`)
+    AND
+    not isnull(`a`.`Status`))
+    AND
+    (`a`.`Status` = 12)
+order by `a`.`CFName`, `a`.`CLName`;]]>
+		</queryString>
+		<field name="FName" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="FName"/>
+			<property name="com.jaspersoft.studio.field.label" value="FName"/>
+		</field>
+		<field name="Contact" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.label" value="Contact"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Status" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Status"/>
+			<property name="com.jaspersoft.studio.field.label" value="Status"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="Councillors"/>
+		</field>
+		<field name="Location" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="Location"/>
+			<property name="com.jaspersoft.studio.field.label" value="Location"/>
+		</field>
+	</subDataset>
+	<parameter name="LoggedInUsername" class="java.lang.String" isForPrompting="false"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT DISTINCT
+       CONCAT(DAYNAME((NOW() + INTERVAL (2 - DAYOFWEEK(NOW())) DAY)),
+                ' ',
+                DAYOFMONTH((NOW() + INTERVAL (2 - DAYOFWEEK(NOW())) DAY))) AS `Mon`,
+        CONCAT(DAYNAME((NOW() + INTERVAL (3 - DAYOFWEEK(NOW())) DAY)),
+                ' ',
+                DAYOFMONTH((NOW() + INTERVAL (3 - DAYOFWEEK(NOW())) DAY))) AS `Tue`,
+        CONCAT(DAYNAME((NOW() + INTERVAL (4 - DAYOFWEEK(NOW())) DAY)),
+                ' ',
+                DAYOFMONTH((NOW() + INTERVAL (4 - DAYOFWEEK(NOW())) DAY))) AS `Wed`,
+		WEEK(current_date()) as `weekno`,
+        YEAR(current_date()) as `thisyear`
+     FROM
+        `HC_Times`]]>
+	</queryString>
+	<field name="Mon" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Mon"/>
+		<property name="com.jaspersoft.studio.field.label" value="Mon"/>
+	</field>
+	<field name="Tue" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Tue"/>
+		<property name="com.jaspersoft.studio.field.label" value="Tue"/>
+	</field>
+	<field name="Wed" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Wed"/>
+		<property name="com.jaspersoft.studio.field.label" value="Wed"/>
+	</field>
+	<field name="weekno" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="weekno"/>
+		<property name="com.jaspersoft.studio.field.label" value="weekno"/>
+	</field>
+	<field name="thisyear" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="thisyear"/>
+		<property name="com.jaspersoft.studio.field.label" value="thisyear"/>
+	</field>
+	<group name="Slots">
+		<groupExpression><![CDATA[$F{Mon}]]></groupExpression>
+		<groupFooter>
+			<band height="90">
+				<componentElement>
+					<reportElement positionType="Float" x="0" y="24" width="564" height="12" uuid="360f7a65-accf-4003-b7be-ed012b862fa9">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Medical" uuid="4ae1604c-fcc2-403b-a429-14ef8eb2fec8">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="102" uuid="2ebb759b-0879-4e46-aaa4-2b87cc5abd68">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="102" height="12" uuid="cd5a5e1e-8521-4f95-ae57-fc54b5322cf6"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{FName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="120" uuid="3d068811-6fd4-46fb-9f71-bcf902fd8379">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="120" height="12" uuid="5880f86c-7142-48a9-9336-ad0b2a6d4cee"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{Location}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="61839a5f-74c0-4363-850f-eff132f00ced">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="102" uuid="1a4e24c7-4a79-4dc7-b19a-68953a061942">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="120" uuid="bfeffd75-c42f-4986-8dd0-fb4adaa2884b">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="60" uuid="6a8f45b3-da91-465d-a52e-69c58256281e">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column6"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement positionType="Float" x="282" y="24" width="282" height="12" uuid="3163fcf8-6eaa-46a9-a770-0f97b213565b">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Other" uuid="75c41a9e-1ee7-434c-93cd-decf35661e9d">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="102" uuid="832dc6ce-8a41-4dee-9fbd-3d2867f79331">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="102" height="12" uuid="f612b012-37fc-42f9-b437-699e6df73d6e"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{FName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="120" uuid="915d895e-3722-47e6-8a4f-d3a697a732b2">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="120" height="12" uuid="d3878895-7511-4fee-a8b0-6a1431c6d58b"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{Location}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="b6c66ec4-47f7-48ed-b6f7-02e6c3cafd61">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement positionType="Float" x="0" y="0" width="564" height="12" uuid="676d6157-7c8e-4b36-b801-7cb6531641f0">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Administration" uuid="77d4b3e5-a06c-4550-a84d-faba955a7fbb">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="102" uuid="f4fcb142-e01d-40ac-8551-51fdad78a7f1">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="102" height="12" uuid="fabee319-9d37-4a5c-ad2f-87c632bd91a2"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{FName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="120" uuid="9b7f65a8-211a-4eca-8cc5-067bced13222">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="120" height="12" uuid="0341e8a3-1962-42ab-89dd-841cd530334f"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{Location}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="09e0d775-8aea-4875-acce-bb129c348011">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="102" uuid="d13ddea8-c653-4538-a842-6c36fc087949">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="120" uuid="bcb11c74-9422-47af-a0c6-b7830bdbe402">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="60" uuid="4831a50c-6379-464b-ad70-7cb027133ae1">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column6"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<frame>
+					<reportElement positionType="Float" x="0" y="12" width="564" height="12" uuid="2f37beeb-182d-4f7f-bc61-2e85c49bc128"/>
+					<staticText>
+						<reportElement positionType="Float" x="0" y="0" width="102" height="12" uuid="1d2c46b3-12b4-4932-9363-eeebfec7d2fc">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Medical]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="282" y="0" width="102" height="12" uuid="b6ad7c0d-fa1b-4a94-8853-bcd57512a07c">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Other]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="102" y="0" width="120" height="12" uuid="e66adfbf-a166-4c22-ac2a-5f21a1ad04e2">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Location]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="222" y="0" width="60" height="12" uuid="1804eec1-597d-4b69-a4f8-b1917f1ab446">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Present]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="384" y="0" width="120" height="12" uuid="5e6e4051-66c3-41aa-b84b-ba11c2e62b4c">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Location]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="504" y="0" width="60" height="12" uuid="a1a59ccb-d3b8-43ac-9ce7-289177617133">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Present]]></text>
+					</staticText>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="0" y="60" width="564" height="30" uuid="40eeabc1-42d0-47d4-8cc1-de57150b26fe"/>
+					<staticText>
+						<reportElement positionType="Float" stretchType="ElementGroupBottom" x="0" y="0" width="102" height="30" uuid="2287f6c4-8831-4b6e-ace5-a9cd0decdefe">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						</reportElement>
+						<box>
+							<topPen lineWidth="0.75"/>
+							<leftPen lineWidth="0.75"/>
+							<bottomPen lineWidth="0.75"/>
+							<rightPen lineWidth="0.75"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" size="12" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Taken by:]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" stretchType="ElementGroupBottom" x="384" y="0" width="180" height="30" uuid="acad4433-5696-4d2e-bb93-4f07afe234ec">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						</reportElement>
+						<box>
+							<topPen lineWidth="0.75"/>
+							<leftPen lineWidth="0.75"/>
+							<bottomPen lineWidth="0.75"/>
+							<rightPen lineWidth="0.75"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" size="12" isBold="true"/>
+						</textElement>
+						<text><![CDATA[]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" stretchType="ElementGroupBottom" x="102" y="0" width="180" height="30" uuid="1663d51a-41c8-465a-9b33-7df6be638e3d">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						</reportElement>
+						<box>
+							<topPen lineWidth="0.75"/>
+							<leftPen lineWidth="0.75"/>
+							<bottomPen lineWidth="0.75"/>
+							<rightPen lineWidth="0.75"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" size="12" isBold="true"/>
+						</textElement>
+						<text><![CDATA[]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" stretchType="ElementGroupBottom" x="282" y="0" width="102" height="30" uuid="795166e0-43a1-4886-b90f-0529686b577a">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						</reportElement>
+						<box>
+							<topPen lineWidth="0.75"/>
+							<leftPen lineWidth="0.75"/>
+							<bottomPen lineWidth="0.75"/>
+							<rightPen lineWidth="0.75"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" size="12" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Checked:]]></text>
+					</staticText>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="0" y="36" width="564" height="12" uuid="db754e31-f004-48c7-b48e-52d7408d16b0"/>
+					<staticText>
+						<reportElement positionType="Float" x="0" y="0" width="102" height="12" uuid="6ecdc843-565f-4be8-8587-02c6869dcef5">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Therapeutic]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="282" y="0" width="102" height="12" uuid="40f36c1d-582c-4c07-ba57-cda36c7e9c3f">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Workshop]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="102" y="0" width="120" height="12" uuid="ca66e372-22ec-4d1a-916c-6bdfc7b684fb">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Location]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="222" y="0" width="60" height="12" uuid="2ba9ada4-e69e-4dd6-a9ab-c59556a97cd4">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Present]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="384" y="0" width="120" height="12" uuid="3d79188d-9047-41e3-a2d5-01335e05f85e">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Location]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" x="504" y="0" width="60" height="12" uuid="d05c5b5b-c227-4612-90aa-710c4bf2e5eb">
+							<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<box>
+							<pen lineWidth="0.75" lineStyle="Solid"/>
+						</box>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Present]]></text>
+					</staticText>
+				</frame>
+				<componentElement>
+					<reportElement positionType="Float" x="0" y="48" width="564" height="12" uuid="fda7b0eb-d89d-4689-b0b8-c8c16c607699">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Therapeutic" uuid="3d7c51ae-4708-4f94-beec-fbf351ecaf92">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="102" uuid="07c35522-aa8e-4c43-9dea-5f27624e4cbf">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="102" height="12" uuid="73c956ce-317f-4d1b-bec8-511bf540b938"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{FName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="120" uuid="df4087f1-1a36-4923-8abd-9cc525c1da1c">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="120" height="12" uuid="3839e26d-74af-4975-9a85-da98d4309263"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{Location}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="169d72ff-7306-46a1-a8ab-989f7e8eaa98">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="102" uuid="4f9a7867-f46f-4642-81a5-b7678e7517bb">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="120" uuid="82aef385-1708-47f8-9126-8860cedb95ba">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+						<jr:column width="60" uuid="7302f318-20f3-4099-9e00-e07da078ea27">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column6"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement positionType="Float" x="282" y="48" width="282" height="12" uuid="b2148b89-b05b-4ff8-a04c-95d3ed3b15f5">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Workshop" uuid="f4720b92-ab8c-49cd-baad-c0a6cb65a9c9">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="102" uuid="140752a0-bc8a-421f-a00d-214318637f35">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="102" height="12" uuid="11e5ec8d-00d6-45df-8e15-e621c78ded26"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{FName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="120" uuid="ef5c4fa0-3930-4505-87e8-4751d6fea6f8">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="120" height="12" uuid="c141fa30-d0be-48d7-ab0a-7403ecd4f6b7"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{Location}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="92949ea7-6ec1-4470-9c42-02d10dd827e6">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement positionType="Float" x="282" y="0" width="282" height="12" uuid="ea21cefb-7ec3-4bca-96e0-12773e33a8ee">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Catering" uuid="03dbc23a-ac36-489e-b6b5-0e4e0eeeb927">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="102" uuid="876a73c1-31f0-425b-8d9f-26bcd5327e25">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="102" height="12" uuid="b981480a-5643-4fd3-b40e-1f4a1a72119b"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{FName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="120" uuid="53a52159-528c-49b7-8a77-686f0bfd7c17">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:detailCell style="Table 1_TD" height="12">
+								<textField>
+									<reportElement x="0" y="0" width="120" height="12" uuid="bfcfda29-05ae-456c-853d-3bdee398ab1b"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="DejaVu Sans"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{Location}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="78013312-6da3-452a-8d55-9e013944d8fb">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:detailCell style="Table 1_TD" height="12"/>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<frame>
+					<reportElement x="570" y="0" width="225" height="65" uuid="b6ff87e8-e00a-4295-ab53-c581cd2796da"/>
+					<staticText>
+						<reportElement positionType="Float" stretchType="ElementGroupBottom" x="0" y="0" width="80" height="20" uuid="8bfd78a0-ef98-4ea5-99d9-29fa9748be77">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						</reportElement>
+						<box>
+							<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textElement textAlignment="Left" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" size="10" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Comments:]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" stretchType="ElementGroupBottom" x="0" y="20" width="225" height="20" uuid="72747011-2a04-42bc-b220-e2e8db0bf7ff">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						</reportElement>
+						<box>
+							<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textElement textAlignment="Left" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" size="10" isBold="true"/>
+						</textElement>
+						<text><![CDATA[]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" stretchType="ElementGroupBottom" x="0" y="45" width="225" height="20" uuid="c26f26e1-ca86-47d7-8ffc-d1084627992d">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						</reportElement>
+						<box>
+							<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textElement textAlignment="Left" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" size="10" isBold="true"/>
+						</textElement>
+						<text><![CDATA[]]></text>
+					</staticText>
+					<staticText>
+						<reportElement positionType="Float" stretchType="ElementGroupBottom" x="80" y="0" width="145" height="20" uuid="c5f370c2-fc98-4c49-9469-1c5b65f777f3">
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						</reportElement>
+						<box>
+							<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textElement textAlignment="Left" verticalAlignment="Middle">
+							<font fontName="DejaVu Sans" size="10" isBold="true"/>
+						</textElement>
+						<text><![CDATA[]]></text>
+					</staticText>
+				</frame>
+			</band>
+		</groupFooter>
+	</group>
+	<pageHeader>
+		<band height="91" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="325" height="25" forecolor="#050505" uuid="fb995409-ca4b-4bbc-91a9-c558a2981800">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Staff Evacuation Register]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="30" width="200" height="14" forecolor="#030303" uuid="b9389590-3784-4005-979b-a4448d4d9499">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[("Date : " + new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="50" width="115" height="14" forecolor="#030303" uuid="e509880b-96dd-4815-ac3f-1d7199d1bc80">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[("Week : " + $F{weekno})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="70" width="115" height="14" forecolor="#030303" uuid="d20719ce-815c-4fbe-9e38-2412522c002e">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" isBold="true" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[("Year : " + $F{thisyear})]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="355" y="2" width="85" height="85" uuid="b11cd3a3-4c46-418d-b15a-f416eb82406f"/>
+				<imageExpression><![CDATA["fire.gif"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="560" y="0" width="240" height="90" uuid="1bcad1ad-6263-4cf1-bb32-fb228d9e234c"/>
+				<imageExpression><![CDATA["php_page_header.png"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="12" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="102" height="12" uuid="8aa1a217-65f6-4fce-9c3d-112b38b8dd38">
+					<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Administration]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="282" y="0" width="102" height="12" uuid="88e87ab5-c66b-4f5c-9e91-b042d49e842b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Catering]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="102" y="0" width="120" height="12" uuid="bce99854-5024-465b-9739-3754922c9ad8">
+					<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Location]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="222" y="0" width="60" height="12" uuid="3c59f53f-4b05-4a87-93c1-980b918b79dd">
+					<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Present]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="384" y="0" width="120" height="12" uuid="b25cefd2-a000-4979-a9bd-a1e154d1c343">
+					<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Location]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="504" y="0" width="60" height="12" uuid="cc77c2dd-e62c-44a5-b498-1db552596545">
+					<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Present]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="17">
+			<textField>
+				<reportElement x="260" y="0" width="130" height="12" uuid="d395d399-4a9f-4de1-946e-be6207f85b76">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{LoggedInUsername}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="255" height="12" forecolor="#000000" uuid="177bd6e8-051e-4c1b-9a53-6b074cde8020">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8" isBold="false" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Generated by Jahara's PAPA. 2021]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="680" y="0" width="80" height="12" forecolor="#050000" uuid="9c9f4808-a7bb-4bcc-8a62-2445cd560c4f">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="760" y="0" width="40" height="12" forecolor="#050000" uuid="83b18c3f-4d15-447f-b25f-5a8f64b50366">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
+

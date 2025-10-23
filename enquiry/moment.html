@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="js/moment.min.js" type="text/javascript"></script>
+</head>
+<body>
+  
+  <h2>Calculate Difference</h2>
+ </br>Put birthdate: <input type="date" value="" id="ddate" name="ddate" onblur="getAge();" placeholder="YYYY-MM-DD" /><br />
+ <div id="display"></div>
+
+<script type="text/javascript">
+( function()
+{
+var NowMoment = moment();
+var b = moment([2020,12, 20]);
+
+var years = NowMoment.diff(b, 'year');
+b.add(years, 'years');
+
+var months = NowMoment.diff(b, 'months');
+b.add(months, 'months');
+
+var days = NowMoment.diff(b, 'days');
+document.getElementById('display').innerHTML = (NowMoment + 'nowmomwnt' + years + ' years ' + months + ' months ' + days + ' days');
+
+})()
+</script>
+<h2>Input Date</h2>
+<div id="input"><input type="text" id="input" name="input" onblur="get()"></div>
+
+<h2>Output Date</h2>
+<div id="output"></div>
+
+<script type="text/javascript">
+(function get()
+{
+  // get the input date from #input div element
+  var input = document.getElementById('input').innerHTML;
+  
+  // use moment() with input value and a string format pattern as arguments
+  var Date = moment(input, 'DD MM YYYY');
+  
+  // display the parsed date in a div (#output)
+  var eDisplayMoment = document.getElementById('output');
+  eDisplayMoment.innerHTML = Date.format('YYYY-MMM-D');
+})();
+</script>
+<script>
+function compare() {
+
+  var firstDate = moment($("#date1").val(), "MM-DD-YYYY");
+  var secondDate = moment($("#date2").val(), "MM-DD-YYYY");
+  var NowMoment = moment();
+
+  console.log(firstDate.inspect(), secondDate.inspect(), NowMoment.inspect());
+
+var years = NowMoment.diff(firstDate, 'year');
+firstDate.add(years, 'years');
+
+var months = NowMoment.diff(firstDate, 'months');
+firstDate.add(months, 'months');
+
+var days = NowMoment.diff(firstDate, 'days');
+document.getElementById('status').innerHTML = (NowMoment + 'nowmomwnt' + years + ' years ' + months + ' months ' + days + ' days');
+
+  if (firstDate.isValid() && secondDate.isValid()) {
+    // you need a validation before using diff function of momentjs
+    var diff = firstDate.diff(secondDate, 'days');
+    console.log(diff);
+    // you also need to remove all classes before adding new class
+    $("age").removeClass("redBg").removeClass("greenBg").removeClass("yellowBg");
+    if (diff > 7) {
+      $("#status").addClass('redBg');
+    } else if (diff > 4) {
+      $("#status").addClass('greenBg');
+    } else {
+      $("#status").addClass('yellowBg');
+    }
+  } else {
+    $("#status").addClass('greenBg');
+  }
+}
+</script>
+<style>
+.greenBg {
+  background: green;
+  color: yellow;
+}
+
+.yellowBg {
+  background: yellow;
+}
+
+.redBg {
+  background: red;
+}
+</style>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.19.2/moment.js"></script>
+<html>
+
+<body>
+ <input type="text" id="date1" onchange='compare()' />
+<input type="text" id="date2" onchange='compare()' />
+  <input type="text" id="status" />
+  <input type="button" id="click" value="check" onclick="compare()">
+</body>
+
+</html>
+</body>
+</html>

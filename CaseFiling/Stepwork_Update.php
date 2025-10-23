@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="../import.css" rel="stylesheet">
+<link rel="shortcut icon" href="../scrcico.ico" type="image/x-icon">
+<title>Stepwork Action</title>
+<form action="dd-mysqli.php">
+    <input type="submit" value="Reset">
+</head>
+<body>
+</form>
+<form action="Stepwork_Update.php" method="post">
+<IMG SRC="../headder.png" style="width:100%;">
+<h2>
+Confirm Stepwork<br>
+</h2>
+<?php $actionid = $_POST["Result"]; ?>
+<?php $redoread = $_POST["complete"]; ?>
+<?php $outstandingread = $_POST["outstanding"]; ?>
+<?php $allocateread = $_POST["allocate"]; ?>
+<?php $redoid = $_POST["completeid"]; ?>
+<?php $outid = $_POST["outstandingid"]; ?>
+<?php $allid = $_POST["allocateid"]; ?>
+<?php $allwork = $_POST["allocatework"]; ?>
+<?php $allimage = $_POST["allocateimage"]; ?>
+<?php $redwork = $_POST["redowork"]; ?>
+<?php $redimage = $_POST["redoimage"]; ?>
+<i>For: </i><b><?php echo $_POST["ResName"]; ?><br>
+</b><i>Current: </i><b><?php echo $_POST["complete"]; ?><br>
+</b><i>Outstanding: </i><b><?php echo $_POST["outstanding"]; ?><br>
+</b><i>Allocate: </i><b><?php echo $_POST["allocate"]; ?><br>
+</b><i>Action : </i><b><?php
+$fresult = "";
+
+switch ($_POST['Result']) {
+    case "5":
+        echo "Redo";
+        break;
+    case "4":
+        echo "Complete";
+        break;
+    case "3":
+        echo "Allocate";
+        break;
+    default:
+        echo "Unknown";
+}
+?></b><br>
+
+<?php
+require 'config-mysqli.php';
+
+$Res_ID = $_POST["txtId"];
+$Result = $_POST["Result"];
+
+if ($actionid == '5') {
+  $sql = "update Loan set Return_Date = null, Sign_Off = null where Resident_ID = '$Res_ID' and Media_ID = '$redoid'";
+
+if (mysqli_query($connection, $sql)) {
+    echo $_POST["complete"]."<strong>" . "<i>" ." Re-Allocated" . "</i>" . "</strong>" . "<br>" . "<br>";
+echo "<a href='$redwork'>   <img src='$redimage' title='Print Workbook'/>";
+} else {
+    echo "Error updating Schedule: " . mysqli_error($connection) . "<br>" . "<br>";
+}
+} elseif  ($actionid == '4') {
+  $sql = "update Loan set Return_Date = DATE(now()), Sign_Off = 1 where Resident_ID = '$Res_ID' and Media_ID = '$outid'";
+
+if (mysqli_query($connection, $sql)) {
+    echo $_POST["outstanding"]."<strong>" . "<i>" ." Completed" . "</i>" . "</strong>" . "<br>" . "<br>";
+} else {
+    echo "Error updating Schedule: " . mysqli_error($connection) . "<br>" . "<br>";
+}
+} elseif  ($actionid == '3') {
+  $sql = "INSERT IGNORE INTO Loan (Media_ID, Resident_ID) VALUES( $allid, $Res_ID)";
+
+ if (mysqli_query($connection, $sql)) {
+    echo $_POST["allocate"]."<strong>" . "<i>" ." Issued" . "</i>" . "</strong>" . "<br>" . "<br>";
+echo "<a href='$allwork'>   <img src='$allimage' title='Print Workbook'/>";
+} else {
+    echo "Error updating Schedule: " . mysqli_error($connection) . "<br>" . "<br>";
+}
+}else {
+      echo '<p style="text-align:center;" "color:red;" <i><b>Nothing to do!</i></b></p>For '.$_POST["ResName"];
+} 
+
+//$conn->close();
+?>
+</h2>
+</form>
+</body>
+</html>
+
+</body>
+

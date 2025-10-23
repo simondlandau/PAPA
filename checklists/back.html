@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Signature Pad demo</title>
+  <link rel="stylesheet" href="back.css">
+</head>
+<body>
+<!-- <a id="github" style="position: absolute; top: 0; right: 0; border: 0" href="https://github.com/szimek/signature_pad">
+    <img src="https://s3.amazonaws.com/github/ribbons/forkme_right_gray_6d6d6d.png" alt="Fork me on GitHub">
+  </a> -->
+
+  <div id="signature-pad" class="signature-pad">
+    <div class="signature-pad--body">
+      <canvas>
+        Update your browser to support the canvas element!
+      </canvas>
+    </div>
+    <div class="signature-pad--footer">
+      <div class="description">Signature</div>
+
+      <div class="signature-pad--actions">
+        <form action="#" enctype="multipart/form-data">
+          <label for="fileupload" id="buttonlabel">
+            <span role="button" aria-controls="filename" tabindex="0">
+              Choose a background image
+            </span>
+          </label>
+          <input type="file" id="fileupload" accept="image/*" value="images/triberol.png">
+        </form>
+        <div>
+          <button type="button" class="button clear" data-action="clear">Clear</button>
+          <button type="button" class="button" data-action="change-color">Change color</button>
+          <button type="button" class="button" data-action="undo">Undo</button>
+
+        </div>
+        <div>
+          <button type="button" class="button save" data-action="save-png">Save as PNG</button>
+          <button type="button" class="button save" data-action="save-jpg">Save as JPG</button>
+          <button type="button" class="button save" data-action="save-svg">Save as SVG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+    <script src="signature_pad.umd.js"></script>
+  <script src="back.js"></script>
+
+  </body>

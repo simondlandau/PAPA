@@ -1,0 +1,111 @@
+<style>
+.table
+{
+	display:table;
+	border-collapse:separate;
+	border-spacing:2px;
+}
+.thead
+{
+	display:table-header-group;
+	color:white;
+	font-weight:bold;
+	background-color:grey;
+}
+.tbody
+{
+	display:table-row-group;
+}
+.tr
+{
+	display:table-row;
+}
+.td
+{
+	display:table-cell;
+	border:1px solid black;
+	padding:1px;
+}
+.tr.editing .td INPUT
+{
+	width:100px;
+}</style>
+<div class="table">
+	<div class="thead">
+		<div class="tr">
+			<div width="250px" class="td">One</div>
+			<div width="250px" class="td">Two</div>
+			<div width="250px" class="td">Three</div>
+			<div width="250px" class="td">Four</div>
+			<div width="50px" class="td"></div>
+		</div>
+	</div>
+	<div class="tbody">
+		<form class="tr">
+			<div width="250px" class="td">1</div>
+			<div width="250px" class="td">2</div>
+			<div width="250px" class="td">3</div>
+			<div width="250px" class="td">4567890123456</div>
+			<div width="50px" class="td action"><button type="button" onclick="edit(this);">edit</button></div>
+		</form>
+		<form class="tr">
+			<div width="250px" class="td">1</div>
+			<div width="250px" class="td">2</div>
+			<div width="250px" class="td">3</div>
+			<div width="250px" class="td">4</div>
+			<div width="50px" class="td action"><button type="button" onclick="edit(this);">edit</button></div>
+		</form>
+		<form class="tr">
+			<div width="250px" class="td">1</div>
+			<div width="250px" class="td">234567890123456</div>
+			<div width="250px" class="td">3</div>
+			<div width="250px" class="td">4</div>
+			<div width="50px" class="td action"><button type="button" onclick="edit(this);">edit</button></div>
+		</form>
+
+		<form class="tr">
+			<div width="250px" class="td">1</div>
+			<div width="250px" class="td">2</div>
+			<div width="250px" class="td">34567</div>
+			<div width="250px" class="td">4</div>
+			<div width="50px" class="td action"><button type="button" onclick="edit(this);">edit</button></div>
+		</form>
+		<form class="tr">
+			<div width="250px" class="td">1234</div>
+			<div width="250px" class="td">2</div>
+			<div width="250px" class="td">3</div>
+			<div width="250px" class="td">4</div>
+			<div width="50px" class="td action"><button type="button" onclick="edit(this);">edit</button></div>
+		</form>
+	</div>
+</div>
+<em>The width of this jumps around a bit because of the INPUTs but you could fix this by giving a width to each column or the table DIV.</em>
+	<script src="/enquiry/js/jquery.min.js"></script>
+
+<script>
+function edit(element){
+	var tr = jQuery(element).parent().parent();
+	if(!tr.hasClass("editing")) {
+		tr.addClass("editing");
+		tr.find("DIV.td").each(function(){
+			if(!jQuery(this).hasClass("action")){
+				var value = jQuery(this).text();
+				jQuery(this).text("");
+				jQuery(this).append('<input type="text" value="'+value+'" />');
+			} else {
+				jQuery(this).find("BUTTON").text("save");
+			}
+		});
+	} else {
+		tr.removeClass("editing");
+		tr.find("DIV.td").each(function(){
+			if(!jQuery(this).hasClass("action")){
+				var value = jQuery(this).find("INPUT").val();
+				jQuery(this).text(value);
+				jQuery(this).find("INPUT").remove();
+			} else {
+				jQuery(this).find("BUTTON").text("edit");
+			}
+		});
+	}
+}</script>

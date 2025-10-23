@@ -1,0 +1,43 @@
+.table-header-rotated {
+  border-collapse: collapse;
+}
+.csstransforms .table-header-rotated td {
+  width: 15px;
+}
+.no-csstransforms .table-header-rotated th {
+  padding: 5px 5px;
+}
+.table-header-rotated td {
+    width: 10%;
+    text-align: left;
+  padding: 0px 0px;
+  border: 1px solid  #ccc;
+}
+.csstransforms .table-header-rotated th.norotate {
+  height: 10px;
+  white-space: nowrap;
+  width: 10px;
+}
+.csstransforms .table-header-rotated th.rotate {
+  height: 40px;
+  white-space: nowrap;
+}
+.csstransforms .table-header-rotated th.norotate > div {
+  width: 75px;
+}
+.csstransforms .table-header-rotated th.rotate > div {
+  transform: translate(2px, 12px) rotate(270deg);
+  width: 15px;
+}
+.csstransforms .table-header-rotated th.norotate > div > span {
+  border-bottom: 0px solid #ccc;
+  padding: 1px 1px;
+}
+.csstransforms .table-header-rotated th.rotate > div > span {
+  border-bottom: 2px solid #ccc;
+  padding: 26px 1px;
+}
+.table-header-rotated th.row-header {
+  padding: 0 10px;
+  border-bottom: 1px solid #ccc;
+}
